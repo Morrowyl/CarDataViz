@@ -1,0 +1,19 @@
+-- ============================================
+-- Copyright (c) 2024 Morrow
+-- Project: CarDataViz
+-- License: Apache 2.0
+-- 使用说明：
+--   替换 ${} 中的变量
+-- ============================================
+
+insert overwrite table dws_carData_middle_calculate
+partition(pt_date=${PT_DATE}) 
+select 
+  round(count(*) / 6) as records, 
+  sum(saleVolume) as sales, 
+  round(avg(minPrice), 2) as low, 
+  round(avg(maxPrice), 2) as high, 
+  max(maxPrice) as maxPrice, 
+  round(sum((round(minPrice, 2) + round(maxPrice, 2)) / 2 * saleVolume)) as volume
+from ods_carData
+where pt_date=${PT_DATE};

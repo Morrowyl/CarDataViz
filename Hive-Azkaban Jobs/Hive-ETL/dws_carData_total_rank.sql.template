@@ -1,0 +1,39 @@
+-- ============================================
+-- Copyright (c) 2024 Morrow
+-- Project: CarDataViz
+-- License: Apache 2.0
+-- 使用说明：
+--   替换 ${} 中的变量
+-- ============================================
+
+insert overwrite table dws_carData_total_rank
+partition(pt_date=${PT_DATE}) 
+select 
+  row_number() over(order by SUM(saleVolume) desc) id,
+  collect_set(brandName)[0],
+  collect_set(carName)[0],
+  collect_set(carImg)[0],
+  collect_set(minPrice)[0],
+  collect_set(maxPrice)[0],
+  SUM(saleVolume) sales,
+  collect_set(marketTime)[0],
+  collect_set(carLevel)[0],
+  collect_set(energyType)[0],
+  collect_set(mileAge)[0],
+  collect_set(maxPower)[0],
+  collect_set(maxTorque)[0],
+  collect_set(maxSpeed)[0],
+  collect_set(accelerationTime)[0],
+  collect_set(length)[0],
+  collect_set(width)[0],
+  collect_set(height)[0], 
+  collect_set(seatCount)[0],
+  collect_set(curbWeight)[0],
+  collect_set(fullLoad)[0],
+  collect_set(oilVolume)[0],
+  collect_set(batteryCapacity)[0],
+  collect_set(cylinderVolume)[0]
+from ods_carData
+where pt_date=${PT_DATE}
+group by brandID, carID
+order by sales desc;

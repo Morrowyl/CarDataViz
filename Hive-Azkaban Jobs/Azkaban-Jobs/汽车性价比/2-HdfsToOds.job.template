@@ -1,0 +1,13 @@
+# ============================================
+# Copyright (c) 2024 Morrow
+# Project: CarDataViz
+# License: Apache 2.0
+# 
+# File: 2-HdfsToOds.job.template
+# 
+# 使用说明：
+#   复制为 .job 文件，替换 ${} 中的变量
+# ============================================
+type: command
+dependencies=1-MysqlToHdfs
+command: hive -e "use carData;load data inpath '/sqoop/${DB_NAME}${PT_DATE}' overwrite into table ods_carData partition(pt_date=${PT_DATE});"

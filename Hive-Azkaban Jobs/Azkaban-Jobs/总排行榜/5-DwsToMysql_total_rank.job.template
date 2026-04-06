@@ -1,0 +1,20 @@
+# ============================================
+# Copyright (c) 2024 Morrow
+# Project: CarDataViz
+# License: Apache 2.0
+# 
+# File: 5-DwsToMysql_total_rank.job.template
+# 
+# 使用说明：
+#   复制为 .job 文件，替换 ${} 中的变量
+# ============================================
+type: command
+dependencies=4-CleanMysql_total_rank
+command: sqoop export   \
+--connect "${DB_NAME}?useUnicode=true&characterEncoding=utf-8"  \
+--username ${DB_USER}   \
+--password ${DB_PASSWORD}   \
+--table dws_carData_total_rank \
+--fields-terminated-by '\t' \
+--columns 'id, brandName, carName, carImg, minPrice, maxPrice, sales, marketTime, carLevel, energyType, mileAge, maxPower, maxTorque, maxSpeed, accelerationTime, length, width, height, seatCount, curbWeight, fullLoad, oilVolume, batteryCapacity, cylinderVolume' \
+--export-dir /user/hive/warehouse/cardata.db/dws_cardata_total_rank/pt_date=${PT_DATE}

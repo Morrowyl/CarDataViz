@@ -1,0 +1,31 @@
+-- ============================================
+-- Copyright (c) 2024 Morrow
+-- Project: CarDataViz
+-- License: Apache 2.0
+-- 使用说明：
+--   替换 ${} 中的变量
+-- ============================================
+
+insert overwrite table dws_carData_price_range
+partition(pt_date=${PT_DATE}) 
+select 
+  priceRange, 
+  count(priceRange) 
+from
+  (select
+    case
+      when (minPrice + maxPrice) / 2 between 0 and 5 then 1
+      when (minPrice + maxPrice) / 2 between 5 and 10 then 2
+      when (minPrice + maxPrice) / 2 between 10 and 20 then 3
+      when (minPrice + maxPrice) / 2 between 20 and 30 then 4
+      else 5
+    end as priceRange
+  from 
+    (select 
+      collect_set(minPrice)[0] as minPrice, 
+      collect_set(maxPrice)[0] as maxPrice 
+    from ods_carData 
+    where pt_date=${PT_DATE} 
+    group by brandName, carName) as a) as b
+group by priceRange
+order by priceRange;

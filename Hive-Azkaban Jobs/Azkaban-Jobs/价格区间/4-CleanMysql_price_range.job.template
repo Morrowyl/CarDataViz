@@ -1,0 +1,17 @@
+# ============================================
+# Copyright (c) 2024 Morrow
+# Project: CarDataViz
+# License: Apache 2.0
+# 
+# File: 4-CleanMysql_price_range.job.template
+# 
+# 使用说明：
+#   复制为 .job 文件，替换 ${} 中的变量
+# ============================================
+type: command
+dependencies=3-OdsToDws_price_range
+command: sqoop eval   \
+--connect jdbc:mysql://${DB_HOST}:${DB_PORT}/carData  \
+--username ${DB_USER}   \
+--password ${DB_PASSWORD}   \
+--query "truncate table dws_carData_price_range"

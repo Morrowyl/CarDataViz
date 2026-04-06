@@ -1,0 +1,20 @@
+# ============================================
+# Copyright (c) 2024 Morrow
+# Project: CarDataViz
+# License: Apache 2.0
+# 
+# File: 5-DwsToMysql_brand_car_count.job.template
+# 
+# 使用说明：
+#   复制为 .job 文件，替换 ${} 中的变量
+# ============================================
+type: command
+dependencies=4-CleanMysql_brand_car_count
+command: sqoop export   \
+--connect "${DB_NAME}?useUnicode=true&characterEncoding=utf-8"  \
+--username ${DB_USER}   \
+--password ${DB_PASSWORD}   \
+--table dws_carData_brand_car_count \
+--fields-terminated-by '\t' \
+--columns 'id, brandName, carCount' \
+--export-dir /user/hive/warehouse/cardata.db/dws_cardata_brand_car_count/pt_date=${PT_DATE}

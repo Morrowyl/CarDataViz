@@ -1,0 +1,2 @@
+"brandID", "brandName", "carID", "carName", "carImg", "saleVolume", "minPrice", "maxPrice", "manufacturerID", "manufacturerName", "rank", "carLevel", "energyType", "marketTime", "mileAge", "maxPower", "maxTorque", "maxSpeed", "accelerationTime", "length", "width", "height", "seatCount", "curbWeight", "fullLoad", "oilVolume", "batteryCapacity", "cylinderVolume"
+品牌ID、品牌、车辆ID、车名、汽车图片、销量、最低价格、最高价格、厂商ID、厂商名、销量排名、车型、能源类型、上市时间、纯电续航里程、最大功率、最大扭矩、最高车速、百公里加速时间、车长、车宽、车高、座位数、整备质量、满载质量、油箱容积、电池容量、排量

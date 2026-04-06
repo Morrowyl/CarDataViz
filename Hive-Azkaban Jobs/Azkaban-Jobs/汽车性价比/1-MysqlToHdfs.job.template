@@ -1,0 +1,20 @@
+# ============================================
+# Copyright (c) 2024 Morrow
+# Project: CarDataViz
+# License: Apache 2.0
+# 
+# File: 1-MysqlToHdfs.job.template
+# 
+# 使用说明：
+#   复制为 .job 文件，替换 ${} 中的变量
+# ============================================
+type: command
+command: sqoop import \
+--connect jdbc:mysql://${DB_HOST}:${DB_PORT}/carData \
+--username ${DB_USER} \
+--password ${DB_PASSWORD} \
+--query 'select * from carInfo where $CONDITIONS' \
+--target-dir /sqoop/${DB_NAME}${PT_DATE} \
+--num-mappers 1 \
+--fields-terminated-by '\t' \
+--delete-target-dir

@@ -1,0 +1,18 @@
+-- ============================================
+-- Copyright (c) 2024 Morrow
+-- Project: CarDataViz
+-- License: Apache 2.0
+-- 使用说明：
+--   替换 ${} 中的变量
+-- ============================================
+
+insert overwrite table dws_carData_brand_sales
+partition(pt_date=${PT_DATE}) 
+select
+  row_number() over(order by sum(saleVolume) desc) id,
+  brandName, 
+  sum(saleVolume) as sales
+from ods_carData
+where pt_date=${PT_DATE}
+group by brandName
+order by sales desc;

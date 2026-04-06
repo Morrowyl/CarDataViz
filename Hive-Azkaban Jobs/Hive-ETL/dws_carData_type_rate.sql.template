@@ -1,0 +1,55 @@
+-- ============================================
+-- Copyright (c) 2024 Morrow
+-- Project: CarDataViz
+-- License: Apache 2.0
+-- 使用说明：
+--   替换 ${} 中的变量
+-- ============================================
+
+drop table if exists temp_table;
+
+create table temp_table(
+  energyType string,
+  numberCount int
+)
+partitioned by(pt_date string)
+row format delimited
+fields terminated by '\t';
+
+insert into table temp_table
+partition(pt_date=${PT_DATE})
+select energyType, count(energyType) as numberCount
+from (select brandName, carName, energyType from ods_carData group by brandName, carName, energyType) as a
+where energyType = "汽油"
+group by energyType
+order by numberCount desc;
+
+insert into table temp_table
+partition(pt_date=${PT_DATE}) 
+select energyType, count(energyType) as numberCount
+from (select brandName, carName, energyType from ods_carData group by brandName, carName, energyType) as a
+where energyType = "纯电动"
+group by energyType
+order by numberCount desc;
+	
+insert into table temp_table
+partition(pt_date=${PT_DATE}) 
+select '混合动力' as energyType, sum(numberCount) as numberCount
+from
+  (select energyType, count(energyType) as numberCount
+  from (select brandName, carName, energyType from ods_carData group by brandName, carName, energyType) as a
+  where energyType != "汽油" and energyType != "纯电动"
+  group by energyType
+  order by numberCount desc) as b;
+
+insert overwrite table dws_carData_type_rate
+partition(pt_date=${PT_DATE}) 
+select 
+  row_number() over(order by numberCount desc) id,
+  energyType,
+  numberCount
+from temp_table
+where pt_date=${PT_DATE}
+order by numberCount desc;
+
+drop table if exists temp_table;
